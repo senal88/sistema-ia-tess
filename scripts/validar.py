@@ -7,7 +7,12 @@ Confere:
   3. toda referência a `compartilhado/...`, `exemplos/...` ou `scripts/...` nas skills existe;
   4. toda skill citada em outra skill (`tess-...`) existe;
   5. nenhuma marca, nome ou cor de terceiros (só TESS);
-  6. nenhuma imagem de logotipo ou arquivo de imagem no repositório; fontes só em marca/fonts.
+  6. nenhuma imagem de logotipo ou arquivo de imagem no repositório; fontes só em marca/fonts;
+  7. cada skill do catálogo declara `origem` (`propria` ou `<prefixo>/<id>` do upstream), sem par repetido.
+
+O ponteiro `origem` e o bloco `upstream:` do catalogo.yaml nomeiam o upstream de propósito (rastreio de
+drift); só eles ficam fora da regra 5. A paridade com o catálogo do upstream é conferida em
+tests/test_origem_upstream.py.
 """
 from __future__ import annotations
 
@@ -27,6 +32,10 @@ PROIBIDOS = [
     (re.compile(r"sistema[-_ ]de[-_ ]donos", re.I), "nomenclatura antiga do sistema"),
     (re.compile(r"#?\b(00205B|5DD9BA|BBA249)\b", re.I), "cor fora da paleta TESS vigente"),
 ]
+ORIGEM_PREFIXO = "sistema-de-donos/"
+ORIGEM_ID = re.compile(r"^sistema-de-donos/[a-z0-9-]+$")
+# Rastreio do upstream no catalogo.yaml: valor de `origem` e o bloco `upstream:` (mantém as quebras de linha).
+RASTREIO = re.compile(r"(?<=origem: )sistema-de-donos/[a-z0-9-]+|^upstream:\n(?:[ \t]+.*\n?|\n)*", re.M)
 EXT_IMAGEM = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico", ".bmp", ".tif", ".tiff", ".heic", ".ai", ".eps", ".psd"}
 EXT_FONTE = {".woff2", ".woff", ".ttf", ".otf"}
 MAX_DESCRICAO = 1024
@@ -52,6 +61,11 @@ def frontmatter(texto: str) -> dict:
     if not m:
         raise ValueError("sem frontmatter YAML")
     return yaml.safe_load(m.group(1)) or {}
+
+
+def sem_rastreio(texto: str) -> str:
+    """Tira do catalogo.yaml só os ponteiros para o upstream, preservando a contagem de linhas."""
+    return RASTREIO.sub(lambda m: "\n" * m.group(0).count("\n"), texto)
 
 
 def validar() -> list[str]:
@@ -99,6 +113,18 @@ def validar() -> list[str]:
         if s["area"] not in cat["areas"]:
             erros.append(f"catalogo.yaml: {s['slug']} com área desconhecida {s['area']}")
 
+    # 7. origem no upstream
+    alvos = [s.get("origem") for s in cat["skills"]]
+    for s in cat["skills"]:
+        o = s.get("origem")
+        if o != "propria" and not (isinstance(o, str) and ORIGEM_ID.match(o)):
+            erros.append(f"catalogo.yaml: {s['slug']} com origem inválida {o!r} (use 'propria' ou '{ORIGEM_PREFIXO}<id>')")
+    for o in sorted({o for o in alvos if o != "propria" and alvos.count(o) > 1}):
+        erros.append(f"catalogo.yaml: origem {o} usada por mais de uma skill")
+    excluidas = set(((cat.get("upstream") or {}).get("excluidas")) or {})
+    for o in sorted(excluidas & {str(o).removeprefix(ORIGEM_PREFIXO) for o in alvos}):
+        erros.append(f"catalogo.yaml: {o} está em upstream.excluidas e também é origem de skill")
+
     # 3b. referências nos documentos compartilhados
     for doc in (RAIZ / "compartilhado").glob("*.md"):
         for citada in sorted(set(re.findall(r"`(tess-[a-z0-9-]+)`", doc.read_text(encoding="utf-8")))):
@@ -120,6 +146,8 @@ def validar() -> list[str]:
             texto = p.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             erros.append(f"{rel}: binário inesperado"); continue
+        if rel.as_posix() == "catalogo.yaml":
+            texto = sem_rastreio(texto)
         if re.search(r"(^|[-_.])logo", rel.name.lower()):
             erros.append(f"{rel}: arquivo de logotipo não permitido")
         for rx, motivo in PROIBIDOS:

@@ -1,5 +1,8 @@
 # Catálogo do Sistema IA TESS — dono único da lista de skills, áreas e pacotes.
 # `.claude-plugin/marketplace.json` é gerado daqui por `make marketplace`; não editar à mão.
+# `origem` registra de qual skill do upstream cada skill deriva (`<prefixo-do-upstream>/<id>`) ou `propria`.
+# É só ponteiro para checar drift: não entra no marketplace nem no README, e nada do upstream é copiado.
+# `upstream.excluidas` declara as skills do upstream sem par TESS; tests/test_origem_upstream.py confere a paridade.
 
 marketplace:
   nome: sistema-ia-tess
@@ -35,34 +38,40 @@ areas:
     descricao: Engenharia de marketing, ferramenta de marketing, marketing educativo, temas, ganchos, carrosséis e vídeos curtos.
 
 skills:
-  - {slug: tess-boas-vindas, titulo: Boas-vindas TESS, area: gestao}
-  - {slug: tess-perfil-da-empresa, titulo: Perfil da empresa, area: gestao}
-  - {slug: tess-diretor-financeiro, titulo: Diretor Financeiro, area: gestao}
-  - {slug: tess-plano-de-receita, titulo: Plano de Receita, area: gestao}
-  - {slug: tess-modelo-de-gestao, titulo: Modelo de Gestão, area: gestao}
-  - {slug: tess-processos-chave, titulo: Processos-Chave, area: gestao}
-  - {slug: tess-reforma-tributaria, titulo: Reforma Tributária, area: gestao}
-  - {slug: tess-modelo-de-negocio, titulo: Modelo de Negócio, area: gestao}
-  - {slug: tess-modelo-de-assinatura, titulo: Modelo de Assinatura, area: gestao}
-  - {slug: tess-diretor-comercial, titulo: Diretor Comercial, area: comercial}
-  - {slug: tess-agente-de-vendas, titulo: Agente de Vendas, area: comercial}
-  - {slug: tess-calendario-comercial, titulo: Calendário Comercial, area: comercial}
-  - {slug: tess-experiencia-do-cliente, titulo: Experiência do Cliente, area: comercial}
-  - {slug: tess-mecanismos-de-aquisicao, titulo: Mecanismos de Aquisição, area: comercial}
-  - {slug: tess-radar-de-concorrentes, titulo: Radar de Concorrentes, area: comercial}
-  - {slug: tess-raio-x-do-site, titulo: Raio-X do Site, area: comercial}
-  - {slug: tess-diretora-de-gente, titulo: Diretora de Gente, area: gente}
-  - {slug: tess-head-de-ia, titulo: Head de IA, area: ia}
-  - {slug: tess-servicos-com-ia, titulo: Serviços com IA, area: ia}
-  - {slug: tess-negocio-eficiente-ia, titulo: Negócio Eficiente com IA, area: ia}
-  - {slug: tess-construtor-de-ia, titulo: Construtor de IA, area: ia}
-  - {slug: tess-engenheiro-de-prompt, titulo: Engenheiro de Prompt, area: ia}
-  - {slug: tess-agente-de-qualidade, titulo: Agente de Qualidade, area: ia}
-  - {slug: tess-engenharia-de-marketing, titulo: Engenharia de Marketing, area: marketing}
-  - {slug: tess-ferramenta-de-marketing, titulo: Ferramenta de Marketing, area: marketing}
-  - {slug: tess-marketing-educativo, titulo: Marketing Educativo, area: marketing}
-  - {slug: tess-buscar-temas, titulo: Buscar Temas, area: marketing}
-  - {slug: tess-criar-ganchos, titulo: Criar Ganchos, area: marketing}
-  - {slug: tess-storyteller-carrossel, titulo: Storyteller de Carrossel, area: marketing}
-  - {slug: tess-maquina-de-carrosseis, titulo: Máquina de Carrosséis, area: marketing}
-  - {slug: tess-videos-curtos, titulo: Vídeos Curtos, area: marketing}
+  - {slug: tess-boas-vindas, titulo: Boas-vindas TESS, area: gestao, origem: propria}
+  - {slug: tess-perfil-da-empresa, titulo: Perfil da empresa, area: gestao, origem: propria}
+  - {slug: tess-diretor-financeiro, titulo: Diretor Financeiro, area: gestao, origem: sistema-de-donos/diretor-financeiro-manualdedonos}
+  - {slug: tess-plano-de-receita, titulo: Plano de Receita, area: gestao, origem: sistema-de-donos/gerador-plano-receita}
+  - {slug: tess-modelo-de-gestao, titulo: Modelo de Gestão, area: gestao, origem: sistema-de-donos/consultor-modelo-de-gestao-manualdedonos}
+  - {slug: tess-processos-chave, titulo: Processos-Chave, area: gestao, origem: sistema-de-donos/consultor-processos-chave}
+  - {slug: tess-reforma-tributaria, titulo: Reforma Tributária, area: gestao, origem: sistema-de-donos/consultor-reforma-tributaria-manual}
+  - {slug: tess-modelo-de-negocio, titulo: Modelo de Negócio, area: gestao, origem: sistema-de-donos/expert-modelo-negocio-manual-de-donos}
+  - {slug: tess-modelo-de-assinatura, titulo: Modelo de Assinatura, area: gestao, origem: sistema-de-donos/consultor-assinatura-manualdedonos}
+  - {slug: tess-diretor-comercial, titulo: Diretor Comercial, area: comercial, origem: sistema-de-donos/diretor-comercial-manualdedonos}
+  - {slug: tess-agente-de-vendas, titulo: Agente de Vendas, area: comercial, origem: sistema-de-donos/criador-agente-vendas-manualdedonos}
+  - {slug: tess-calendario-comercial, titulo: Calendário Comercial, area: comercial, origem: sistema-de-donos/consultor-calendario-comercial}
+  - {slug: tess-experiencia-do-cliente, titulo: Experiência do Cliente, area: comercial, origem: sistema-de-donos/consultora-experiencia-manualdedonos}
+  - {slug: tess-mecanismos-de-aquisicao, titulo: Mecanismos de Aquisição, area: comercial, origem: sistema-de-donos/mecanismos-de-aquisicao-donos}
+  - {slug: tess-radar-de-concorrentes, titulo: Radar de Concorrentes, area: comercial, origem: sistema-de-donos/radar-de-concorrentes-donos}
+  - {slug: tess-raio-x-do-site, titulo: Raio-X do Site, area: comercial, origem: sistema-de-donos/raio-x-do-site-donos}
+  - {slug: tess-diretora-de-gente, titulo: Diretora de Gente, area: gente, origem: sistema-de-donos/diretora-de-gente-manualdedonos}
+  - {slug: tess-head-de-ia, titulo: Head de IA, area: ia, origem: sistema-de-donos/head-de-ia-de-donos}
+  - {slug: tess-servicos-com-ia, titulo: Serviços com IA, area: ia, origem: sistema-de-donos/expert-servicos-ia-manualdedonos}
+  - {slug: tess-negocio-eficiente-ia, titulo: Negócio Eficiente com IA, area: ia, origem: sistema-de-donos/negocio-eficiente-ia-manual}
+  - {slug: tess-construtor-de-ia, titulo: Construtor de IA, area: ia, origem: sistema-de-donos/construtor-ia-manual}
+  - {slug: tess-engenheiro-de-prompt, titulo: Engenheiro de Prompt, area: ia, origem: sistema-de-donos/engenheiro-prompt-manualdedonos}
+  - {slug: tess-agente-de-qualidade, titulo: Agente de Qualidade, area: ia, origem: sistema-de-donos/agente-qualidade-manualdedonos}
+  - {slug: tess-engenharia-de-marketing, titulo: Engenharia de Marketing, area: marketing, origem: sistema-de-donos/consultora-engenharia-marketing}
+  - {slug: tess-ferramenta-de-marketing, titulo: Ferramenta de Marketing, area: marketing, origem: sistema-de-donos/construtora-ferramenta-marketing}
+  - {slug: tess-marketing-educativo, titulo: Marketing Educativo, area: marketing, origem: sistema-de-donos/ia-education-marketing-manual}
+  - {slug: tess-buscar-temas, titulo: Buscar Temas, area: marketing, origem: sistema-de-donos/buscar-temas}
+  - {slug: tess-criar-ganchos, titulo: Criar Ganchos, area: marketing, origem: sistema-de-donos/criar-hooks}
+  - {slug: tess-storyteller-carrossel, titulo: Storyteller de Carrossel, area: marketing, origem: sistema-de-donos/storyteller-carrossel}
+  - {slug: tess-maquina-de-carrosseis, titulo: Máquina de Carrosséis, area: marketing, origem: sistema-de-donos/maquina-de-carrosseis}
+  - {slug: tess-videos-curtos, titulo: Vídeos Curtos, area: marketing, origem: sistema-de-donos/videos-virais-manualdedonos}
+
+upstream:
+  fonte: ~/Projects/manualdedonos/sistema-de-donos/catalogo.json
+  excluidas:
+    motion-video: vídeo em motion design por código; fora do escopo do empresário TESS
+    configurar-maquina: setup da página de carrosséis; o perfil TESS é tess-perfil-da-empresa

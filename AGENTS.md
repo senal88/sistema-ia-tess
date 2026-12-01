@@ -21,6 +21,7 @@ Marketplace de plugins do Claude com 31 skills **originais** da TESS Contabilida
 | Voz, método, padrão de documento | `compartilhado/*.md` | lido pelas skills, nunca copiado para dentro delas |
 | Cor, fonte, escala, tabela | `glob_00_templates/_core/tokens/tess.json` | `marca/tess.json` (cópia com sha256 em `marca/ORIGEM.json`, `make marca`) |
 | Versão | `VERSION` | `version` de cada plugin no marketplace |
+| Origem de cada skill no upstream (rastreio de drift) | `origem` e `upstream.excluidas` em `catalogo.yaml` | `tests/test_origem_upstream.py` lê o catálogo do upstream no lugar dele, sem copiar |
 
 ## Regras
 
