@@ -1,0 +1,9 @@
+schema: tess.known_errors.v1
+erros:
+  - id: KE-SISTEMA-TESS-001
+    data: "2026-12-01"
+    causa: "Entrada de trabalho de migracao estava na raiz do produto e era corretamente recusada pelo validador de marca."
+    correcao: "Preservar bytes e SHA-256 no twin/00_entrada; manter todas as regras do produto ativas. Corrigir contagem para incluir apenas diretorios de skills."
+    regressao: "Teste exige deteccao de nomenclatura incompativel em arquivo novo; 19 testes passam no make ci."
+    estado: IMPLEMENTED_LOCAL
+    evidencia: "<TESS_TWIN>/_exports/audits/tess_correcao_snapshot_validacao_20261201T075633Z_48ca17aa/"

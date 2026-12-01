@@ -133,7 +133,7 @@ def main() -> int:
     erros = validar()
     for e in erros:
         print(f"ERRO  {e}", file=sys.stderr)
-    n = len(list((RAIZ / "skills").iterdir()))
+    n = sum(p.is_dir() for p in (RAIZ / "skills").iterdir())
     if erros:
         print(f"{len(erros)} erro(s)", file=sys.stderr)
         return 1
