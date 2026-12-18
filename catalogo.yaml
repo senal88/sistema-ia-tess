@@ -10,7 +10,7 @@ marketplace:
 pacote_completo:
   nome: sistema-ia-tess
   titulo: Sistema IA TESS (completo)
-  descricao: As 31 skills TESS de gestão, finanças, comercial, gente, IA e marketing, com documentos no padrão TESS.
+  descricao: As 32 skills TESS de gestão, finanças, comercial, gente, IA e marketing, com documentos no padrão TESS.
 
 areas:
   gestao:
@@ -35,6 +35,7 @@ areas:
     descricao: Engenharia de marketing, ferramenta de marketing, marketing educativo, temas, ganchos, carrosséis e vídeos curtos.
 
 skills:
+  - {slug: tess-organogramas, titulo: Organogramas do Grupo Tess, area: gestao}
   - {slug: tess-boas-vindas, titulo: Boas-vindas TESS, area: gestao}
   - {slug: tess-perfil-da-empresa, titulo: Perfil da empresa, area: gestao}
   - {slug: tess-diretor-financeiro, titulo: Diretor Financeiro, area: gestao}

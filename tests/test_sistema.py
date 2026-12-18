@@ -35,8 +35,8 @@ def test_validador_ignora_o_que_o_gitignore_exclui():
             residuo.unlink()
 
 
-def test_31_skills():
-    assert len([p for p in (RAIZ / "skills").iterdir() if p.is_dir()]) == 31
+def test_32_skills():
+    assert len([p for p in (RAIZ / "skills").iterdir() if p.is_dir()]) == 32
 
 
 def test_readme_lista_cada_plugin_com_instalacao():
@@ -51,10 +51,10 @@ def test_marketplace_em_dia_e_completo():
     versionado = json.loads((RAIZ / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     assert gerado == versionado
     nomes = {p["name"]: p for p in gerado["plugins"]}
-    assert len(nomes["sistema-ia-tess"]["skills"]) == 31
+    assert len(nomes["sistema-ia-tess"]["skills"]) == 32
     avulsos = [p for p in gerado["plugins"] if p["category"] not in {"pacote", "area"}]
-    assert len(avulsos) == 31 and all(len(p["skills"]) == 1 for p in avulsos)
-    assert sum(len(p["skills"]) for p in gerado["plugins"] if p["category"] == "area") == 31
+    assert len(avulsos) == 32 and all(len(p["skills"]) == 1 for p in avulsos)
+    assert sum(len(p["skills"]) for p in gerado["plugins"] if p["category"] == "area") == 32
     for p in gerado["plugins"]:
         assert p["source"] == "./" and p["strict"] is False
         for s in p["skills"]:

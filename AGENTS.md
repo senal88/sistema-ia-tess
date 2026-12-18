@@ -10,7 +10,7 @@ REMOTE         = git@github.com:senal88/sistema-ia-tess.git
 
 ## O que é
 
-Marketplace de plugins do Claude com 31 skills **originais** da TESS Contabilidade Estratégica. Cada skill é instalável sozinha, por área ou no pacote completo `sistema-ia-tess`.
+Marketplace de plugins do Claude com 32 skills **originais** da TESS Contabilidade Estratégica. Cada skill é instalável sozinha, por área ou no pacote completo `sistema-ia-tess`.
 
 ## Fonte única de cada fato
 

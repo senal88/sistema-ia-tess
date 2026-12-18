@@ -1,17 +1,21 @@
 # Sistema IA TESS
 
-Skills da **TESS Contabilidade Estratégica** para o empresário usar no Claude (app, claude.ai, Cowork e Claude Code): 31 skills de gestão, finanças, comercial, gente, IA e marketing, com documentos e planilhas no padrão visual TESS.
+Skills da **TESS Contabilidade Estratégica** para o empresário usar no Claude (app, claude.ai, Cowork e Claude Code): 32 skills de gestão, finanças, comercial, gente, IA e marketing, com documentos e planilhas no padrão visual TESS.
 
 Você pode instalar **uma skill**, **uma área** ou **o sistema completo**.
 
-> O repositório é **privado**. A instalação funciona para quem tem acesso a `senal88/sistema-ia-tess` no GitHub: no Claude Code, pelas credenciais Git da máquina; no app do Claude, pela conta do GitHub conectada.
+## Organogramas para a equipe
+
+O catálogo é público. O gerador de organogramas é distribuído separadamente no pacote interno do Grupo Tess. Para usar no Codex e no Claude Code, extraia esse pacote e execute `python3 instalar_organogramas.py` com Python 3.12 ou superior. No Windows, use `py -3.12 instalar_organogramas.py`. A instalação verifica os arquivos, configura o ambiente local e testa PowerPoint, Word e HTML antes de ativar a skill. Abra uma nova conversa e peça um organograma a partir de texto ou planilha.
+
+O pacote interno dispensa acesso ao GitHub e a instalação adicional do plugin. Para quem já usa o catálogo, o comando do plugin reconhece o gerador instalado. A geração precisa de execução local de Python. O catálogo sozinho não habilita geração em uma conversa na web.
 
 ## Instalar no app do Claude
 
 1. Abra **Customize › Plugins**.
 2. **Add › Add marketplace › Add from a repository** e cole `senal88/sistema-ia-tess`.
 3. Em **Plugins**, escolha:
-   - **Sistema IA TESS (completo)** para as 31 skills; ou
+   - **Sistema IA TESS (completo)** para as 32 skills; ou
    - uma área (**TESS Gestão e Finanças**, **TESS Comercial e Cliente**, **TESS Gente**, **TESS IA no Negócio**, **TESS Marketing e Conteúdo**); ou
    - uma skill avulsa (**TESS · Diretor Financeiro**, por exemplo).
 4. Teste escrevendo: "testar o sistema ia tess".
@@ -22,7 +26,7 @@ Você pode instalar **uma skill**, **uma área** ou **o sistema completo**.
 claude plugin marketplace add senal88/sistema-ia-tess
 ```
 
-Todas as 31 skills:
+Todas as 32 skills:
 
 ```bash
 claude plugin install sistema-ia-tess@sistema-ia-tess
@@ -59,6 +63,7 @@ Instale o pacote completo **ou** as partes, não os dois: a mesma skill instalad
 
 | Skill | Instalar só esta skill |
 |---|---|
+| Organogramas do Grupo Tess (`tess-organogramas`) | `/plugin install tess-organogramas --marketplace senal88/sistema-ia-tess` |
 | Boas-vindas TESS (`tess-boas-vindas`) | `/plugin install tess-boas-vindas --marketplace senal88/sistema-ia-tess` |
 | Perfil da empresa (`tess-perfil-da-empresa`) | `/plugin install tess-perfil-da-empresa --marketplace senal88/sistema-ia-tess` |
 | Diretor Financeiro (`tess-diretor-financeiro`) | `/plugin install tess-diretor-financeiro --marketplace senal88/sistema-ia-tess` |
@@ -129,7 +134,7 @@ python3 scripts/tess_planilha.py exemplos/plano-de-receita.json --saida _saida
 ```text
 .claude-plugin/marketplace.json   gerado do catalogo.yaml (make marketplace)
 catalogo.yaml                     dono da lista de skills, áreas e pacotes
-skills/tess-*/SKILL.md            as 31 skills
+skills/tess-*/SKILL.md            as 32 skills
 compartilhado/                    voz, método, documentos e modelo de perfil (lidos por todas)
 marca/                            tess.json + fontes, cópia do dono com sha256 em ORIGEM.json
 scripts/                          motores de documento e planilha, gerador e validadores

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organogramas do Grupo Tess"
+  short_description: "Transforme texto ou planilha em organogramas"
+  default_prompt: "Use $tess-organogramas para interpretar os dados e entregar PowerPoint, Word e HTML."
