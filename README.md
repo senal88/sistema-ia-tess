@@ -4,7 +4,11 @@ Skills da **TESS Contabilidade Estratégica** para o empresário usar no Claude 
 
 Você pode instalar **uma skill**, **uma área** ou **o sistema completo**.
 
-> O repositório é **privado**. A instalação funciona para quem tem acesso a `senal88/sistema-ia-tess` no GitHub: no Claude Code, pelas credenciais Git da máquina; no app do Claude, pela conta do GitHub conectada.
+## Organogramas para a equipe
+
+O catálogo é público. O gerador de organogramas é distribuído separadamente no pacote interno do Grupo Tess. Para usar no Codex e no Claude Code, extraia esse pacote e execute `python3 instalar_organogramas.py` com Python 3.12 ou superior. No Windows, use `py -3.12 instalar_organogramas.py`. A instalação verifica os arquivos, configura o ambiente local e testa PowerPoint, Word e HTML antes de ativar a skill. Abra uma nova conversa e peça um organograma a partir de texto ou planilha.
+
+O pacote interno dispensa acesso ao GitHub e a instalação adicional do plugin. Para quem já usa o catálogo, o comando do plugin reconhece o gerador instalado. A geração precisa de execução local de Python. O catálogo sozinho não habilita geração em uma conversa na web.
 
 ## Instalar no app do Claude
 

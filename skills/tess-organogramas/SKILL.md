@@ -18,13 +18,13 @@ Entregue os três arquivos completos. O usuário pode apenas descrever a estrutu
 
 ## Gerar e conferir
 
-Execute a partir da raiz real do plugin (dois níveis acima desta pasta após resolver atalhos, ou `CLAUDE_PLUGIN_ROOT`). Use `scripts/tess_organogramas.py` para acionar a central.
+Localize a raiz real da skill, dois níveis acima desta pasta após resolver atalhos. Na instalação da equipe também é possível ler o identificador de ~/.local/share/tess-organogramas/ativo.txt e usar ~/.local/share/tess-organogramas/versoes/<identificador>. No plugin, use CLAUDE_PLUGIN_ROOT. Execute os comandos a partir dessa raiz pelo diretório de trabalho da ferramenta ou caminho absoluto. No Windows use py -3.12 em lugar de python3. Use `scripts/tess_organogramas.py` para acionar a central.
 
 ```sh
 python3 scripts/tess_organogramas.py --entrada "$ENTRADA" --saida "$SAIDA" --nome "Organograma"
 python3 scripts/tess_organogramas.py --modelos --saida "$PASTA_MODELOS"
 ```
 
-A segunda opção serve apenas para solicitar os modelos e a planilha vazia. Na primeira instalação, use o repositório privado glob_00_templates com o gerador e o ambiente Python de requirements.txt em .venv. TEMPLATES_ROOT aponta para esse checkout quando fora do local padrão. A instalação local também aceita um ponteiro em ~/.local/share/tess-organogramas/templates.
+A segunda opção serve apenas para solicitar os modelos e a planilha vazia. Na equipe, execute instalar_organogramas.py do pacote interno uma vez. Para desenvolvimento, use o repositório privado glob_00_templates com o gerador e o ambiente Python de requirements.txt em .venv. TEMPLATES_ROOT aponta para esse checkout quando fora do local padrão. A instalação local também aceita um ponteiro em ~/.local/share/tess-organogramas/templates.
 
 Compare quantidades, nomes e percentuais. Verifique os links do índice, a volta, os conectores e a legibilidade de cada página renderizada. Abra o HTML sem rede. Entregue os arquivos nativos e relate as lacunas reais, sem expor a especificação interna ou enviar a terceiros.
